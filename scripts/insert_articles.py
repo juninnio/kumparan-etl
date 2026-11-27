@@ -49,7 +49,7 @@ SELECT
     now(),
     now(),
     NULL
-FROM generate_series(1, %s) AS g
+FROM generate_series(1::bigint, %s) AS g
 RETURNING id, created_at;
 """
 

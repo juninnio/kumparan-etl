@@ -72,7 +72,7 @@ FROM (
            timestamptz '2016-01-01 00:00:00+00'
                + random() * (now() - timestamptz '2016-01-01 00:00:00+00')
                AS published_at
-    FROM generate_series(1, %s) AS g
+    FROM generate_series(1::bigint, %s) AS g
 ) AS backdated;
 """
 
@@ -82,7 +82,7 @@ def main() -> None:
     parser.add_argument("--count", type=int, default=1_000_000)
     args = parser.parse_args()
 
-    dsn = os.environ.get("DATABASE_URL")
+    dsn = os.getenv("DATABASE_URL")
     if not dsn:
         raise SystemExit("Set DATABASE_URL before running this script.")
 
