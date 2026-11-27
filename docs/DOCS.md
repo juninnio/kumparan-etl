@@ -34,8 +34,8 @@ sync.
 - NeonDB (Cloud SQL)
 
 ### Airbyte Settings
-1. Create NeonDB Connection.
-
+1. Create NeonDB Source Connection.
+2. Create Bigquery Destination Connection
 
 ### NeonDB Settings
 1. Create opencode role : for AI Agent to seed data.

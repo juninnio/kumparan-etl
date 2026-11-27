@@ -1,2 +1,6 @@
 .env
 .vscode
+*/__pycache__
+keyfile
+kumparan_dbt/profiles.yml
+logs
