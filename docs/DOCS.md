@@ -1,3 +1,4 @@
+## DEFINITION
 schema:
 *articles*
 - id
@@ -24,15 +25,33 @@ the row is also get deleted. So the data in the data warehouse and in the databa
 sync.
     Periodic full refresh. If source can be modified, Implement CDC or soft-delete in source.
 
-
-Stack:
+## Technical Documentations
+### Stack
 - Dagster (Orchestrator)
 - dbt (data modelling)
 - BigQuery (data warehouse)
 - Airbyte(Ingestion)
 - NeonDB (Cloud SQL)
 
+### Airbyte Settings
+1. Create NeonDB Connection.
 
+
+### NeonDB Settings
+1. Create opencode role : for AI Agent to seed data.
+2. Create airbyte role : for Airbyte to access database.
+
+### BigQuery Settings
+1. SQL files
+located at `./bigquery/setup.sql`
+
+2. IAM Roles and Permissions
+Create service role with permissions for:
+    - Airbyte: Data Editor, Job User, Read Session User, Data Viewer
+    - dbt/dagster: Data Editor, Job User, Data Viewer
+
+
+## Problems/ Learnings
 Problems / Problem assumptions:
 1. Backfill size is too big
 Airbyte handles this naturally by batching/chunking on read and write.
