@@ -2,7 +2,7 @@ version: 2
 
 sources:
   - name: kumparan
-    schema: dev_raw
+    schema: raw
     tables:
       - name: articles
         description: "Raw table for articles"

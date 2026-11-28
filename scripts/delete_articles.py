@@ -33,7 +33,7 @@ RETURNING id, deleted_at;
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--count", type=int, default=2)
+    parser.add_argument("--count", type=int, default=1)
     args = parser.parse_args()
 
     dsn = os.environ.get("DATABASE_URL")

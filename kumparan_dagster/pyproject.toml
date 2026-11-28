@@ -6,6 +6,7 @@ dependencies = [
     "dagster==1.13.31",
     "dagster-dbt==0.29.31",
     "dagster-airbyte==0.29.31",
+    "msgpack",
 ]
 
 [dependency-groups]

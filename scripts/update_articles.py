@@ -4,7 +4,7 @@
 DATABASE_URL is read from .env (or the environment).
 
 Usage:
-    python scripts/update_articles.py            # 10 articles
+    python scripts/update_articles.py            # 1 articles
     python scripts/update_articles.py --count 5
 """
 import argparse
@@ -31,7 +31,7 @@ RETURNING id, updated_at;
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--count", type=int, default=10)
+    parser.add_argument("--count", type=int, default=1)
     args = parser.parse_args()
 
     dsn = os.environ.get("DATABASE_URL")

@@ -114,6 +114,41 @@ def run_success_note(context: dg.RunStatusSensorContext) -> None:
     _send_telegram(body)
 
 
+@dg.run_status_sensor(
+    run_status=dg.DagsterRunStatus.SUCCESS,
+    monitored_jobs=[hourly_job],
+    default_status=dg.DefaultSensorStatus.RUNNING,
+)
+def source_freshness_alert(context: dg.RunStatusSensorContext) -> None:
+    """Telegram alert when the dbt source freshness check warns or fails."""
+    problems: list[str] = []
+    for record in _fetch_run_records(
+        context, {dg.DagsterEventType.ASSET_CHECK_EVALUATION}
+    ):
+        try:
+            event = record.event_log_entry.dagster_event
+            if event.event_type_value != "ASSET_CHECK_EVALUATION":
+                continue
+            evaluation = event.event_specific_data
+            if evaluation.check_name != "source_freshness" or evaluation.passed:
+                continue
+            problems.append(
+                f"{evaluation.severity.value}: {evaluation.asset_key.path[-1]}"
+            )
+        except Exception:
+            continue
+    if not problems:
+        return
+    _send_telegram(
+        "\n".join(
+            [
+                "dbt source freshness alert",
+                f"run: {context.dagster_run.run_id[:8]}",
+                *problems,
+            ]
+        )
+    )
+
 
 @dg.run_failure_sensor(default_status=dg.DefaultSensorStatus.RUNNING)
 def telegram_fail_alert(context: dg.RunFailureSensorContext) -> None:
