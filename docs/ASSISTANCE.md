@@ -1,6 +1,8 @@
-Canceling AI use for this file. 
+Canceling AI use for this file. This file will be handwritten
 ### Generated
 ./scripts/ : python scripts for database random operations (seeding, insert, update, delete)
 
 ### Assisted
 - AI Assisted in checking for errors and things missed.
+- Fixed is incremental condition to add coaslesce and fix bigquery's interval syntax
+- Fixed staging tests

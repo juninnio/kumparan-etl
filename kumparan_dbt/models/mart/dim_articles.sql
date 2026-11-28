@@ -19,8 +19,15 @@ with articles as (
     from {{ref('stg_articles')}}
 
     {% if is_incremental() %}
-        where updated_at >= (select max(updated_at) - interval '3 days' from {{this}})
-            or  (deleted_at is not null and deleted_at >= (select max(deleted_at) - interval '3 days' from {{this}})) 
+        where updated_at >= timestamp_sub(
+                coalesce((select max(updated_at) from {{ this }}), timestamp '1970-01-01'),
+                interval 3 day
+            )
+           or (deleted_at is not null
+               and deleted_at >= timestamp_sub(
+                   coalesce((select max(deleted_at) from {{ this }}), timestamp '1970-01-01'),
+                   interval 3 day
+               ))
     {% endif %}
 )
 

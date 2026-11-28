@@ -1,1 +1,19 @@
-#empty since no new column are generated and no new test are needed.
+version: 2
+
+models:
+  - name: dim_articles
+    columns:
+      - name: article_id
+        data_tests:
+          - not_null
+      - name: updated_at
+        data_tests:
+          - not_null
+      
+      - name: deleted_at
+        data_tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              arguments: 
+                min_value: "cast('2016-01-01 00:00:00+00:00' as timestamp)"
+                strictly: true
+                row_condition: "deleted_at is not null"

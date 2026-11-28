@@ -54,7 +54,7 @@ models:
               arguments:
                 min_value: "cast('2016-01-01 00:00:00+00:00' as timestamp)"
                 strictly: true
-                row_condition: "published_at is not null"
+                row_condition: "updated_at is not null"
           - not_null
       
       - name: deleted_at
@@ -63,4 +63,4 @@ models:
               arguments:
                 min_value: "cast('2016-01-01 00:00:00+00:00' as timestamp)"
                 strictly: true
-                row_condition: "published_at is not null"
+                row_condition: "deleted_at is not null"
