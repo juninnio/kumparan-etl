@@ -1,2 +1,9 @@
 psycopg[binary]>=3.2
 python-dotenv>=1.0
+dagster==1.13.31
+dagster-webserver==1.13.31
+dagster-dg-cli==1.13.31
+dagster-dbt==0.29.31
+dagster-airbyte==0.29.31
+dbt-core==1.12.7
+dbt-bigquery==1.12.4
