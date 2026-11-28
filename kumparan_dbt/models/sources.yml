@@ -15,5 +15,7 @@ sources:
               count: 12
               period: hour
           loaded_at_field: _airbyte_extracted_at
-            
+          meta:
+            dagster:
+              asset_key: ["articles"]            
             

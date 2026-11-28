@@ -7,3 +7,6 @@ attributes:
     workspace_id: 84c905ef-d6f3-4e55-a2aa-94669e36b5e3
     client_id: '{{ env.AIRBYTE_CLIENT_ID }}'
     client_secret: '{{ env.AIRBYTE_CLIENT_SECRET }}'
+  connection_selector:
+    by_name:
+      - kumparan_to_bq_dev

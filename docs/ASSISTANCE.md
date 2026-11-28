@@ -1,6 +1,7 @@
 Canceling AI use for this file. This file will be handwritten
 ### Generated
 ./scripts/ : python scripts for database random operations (seeding, insert, update, delete)
+telegram_alerts.py: telegram alerts for successful/ failed runs for schedules.
 
 ### Assisted
 - AI Assisted in checking for errors and things missed.
