@@ -2,10 +2,11 @@
     config(
         materialized='incremental',
         unique_key='article_id',
-        incremental_strategy='merge'
+        incremental_strategy='merge',
+        cluster_by=['article_id'] 
     )
 }}
-
+-- partitioning will be useful when articles are queried more by date ranges
 with articles as (
     select
         article_id,

@@ -81,12 +81,21 @@ Usually business logic are developed in this stage, however none are required as
 Incremental checks are conducted by checking updated_at and deleted_at field.
     - updated_at: checking the max in warehouse minus 3 days lookback period
     - deleted_at: checking the column is not null (null by default) minus 3 days lookback period.
+Clustered by article_id to improve query performance with condition of where article_id clause is used.
 
 ## Problems/ Learnings
 Problems / Problem assumptions:
 1. Backfill size is too big
 Airbyte handles this naturally by batching/chunking on read and write.
 
-## AI Mistakes
+## AI Mistakes/ Misunderstandings
 1. Integer overflow in Postgres when seeding data/ inserting data under `scripts/seed_articles.py` and `scripts/insert_articles.py`<br>
 -> This was caused by g (seed value/ row index to generate unique values) calculations to be bigger than allowed int4 value, so bigint is used instead.
+
+2. Advice about certain mistakes or improvements <br>
+-> Some of the advice or mistakes flagged by AI is intentional or will be fixed in later stages. For example, AI suggested:
+```txt
+dim_articles.sql:23 — the deleted-at fallback fails on the first delete.  
+max(deleted_at) is NULL until at least one deleted row exists in the mart, so the or branch cannot pick up the first soft delete. It only works today because your delete script also bumps updated_at, which the first branch catches. If any process sets only deleted_at, that row is missed.
+```
+However, this is irrelevant, since the script and database operations are designed internally. In production, it should also be assumed that deletion is conducted through internal app and not updating it manually.
