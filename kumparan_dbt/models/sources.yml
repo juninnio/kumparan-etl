@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: kumparan
+    schema: raw
+    tables:
+      - name: articles
+        description: "Raw table for articles"
+        meta:
+          dagster:
+            asset_key: ["target","public","articles"]
+
+

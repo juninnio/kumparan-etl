@@ -56,3 +56,6 @@ Problems / Problem assumptions:
 1. Backfill size is too big
 Airbyte handles this naturally by batching/chunking on read and write.
 
+## AI Mistakes
+1. Integer overflow in Postgres when seeding data/ inserting data under `scripts/seed_articles.py` and `scripts/insert_articles.py`
+-> This was caused by g (seed value/ row index to generate unique values) calculations to be bigger than allowed int4 value, so bigint is used instead.
