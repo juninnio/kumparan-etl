@@ -34,9 +34,10 @@ models:
     # Config indicated by + and applies to all files under models/example/
     staging:
       +materialized: view
-      +on_schema_change: fail
+      +schema: staging
 
     mart:
-      +materialized: incremental
+      +materialized: table
       +on_schema_change: fail
+      +schema: mart
     
