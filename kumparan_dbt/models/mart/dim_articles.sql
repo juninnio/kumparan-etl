@@ -6,7 +6,7 @@
         cluster_by=['article_id'] 
     )
 }}
--- partitioning will be useful when articles are queried more by date ranges
+-- partitioning will be useful when articles are queried more by date ranges, discussed with niti.
 with articles as (
     select
         article_id,
@@ -20,6 +20,8 @@ with articles as (
     from {{ref('stg_articles')}}
 
     {% if is_incremental() %}
+-- as discussed with faza and niti, this can be improved by injecting a time variable to avoid full scan & support partial backfill
+-- proposed 2 new architecture: creating a pipeline run table to store latest timestamp + add another if condition that accepts value for backfill
         where updated_at >= timestamp_sub(
                 coalesce((select max(updated_at) from {{ this }}), timestamp '1970-01-01'),
                 interval 3 day

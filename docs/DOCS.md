@@ -113,3 +113,20 @@ response: issue 1 is being changed to production, so its irrelevant. With issue 
 ----
 
 ### Please let me know if there are any questions or feedbacks: [WA Link](http://wa.me/61400052965)
+
+
+### Interview Feedback
+1. Indexing on source table
+-> very valid, advised by AI, but I missed it. Improves ingestion time since indexing in source table improves read time but increases insert/update operations
+
+2. Partitioning in warehouse
+-> valid as well, but current requirements are not clear enough for the query pattern
+assumes that user usually query by article id, hence the clustering. also commented in the sql model that partitioning can be implemented based on query pattern.
+
+3. Incremental arhitecture
+-> select max from this does full scan of the table
+proposes creating a table to store pipeline runs and latest timestamp.
+
+-> current architecture does not support partial backfill since timestamp is hardcoded in incremental conditions
+can be solved by injecting time variable as suggested by faza
+add a new if condition in addition to the improved incremental scan, to accept backfill date/ date ranges, if needed, also update airbyte cursor to backfill date.
